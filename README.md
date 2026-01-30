@@ -6,7 +6,7 @@ This project demonstrates the implementation of a fully serverless image process
 The solution enables real-time image resizing while ensuring cost-efficient storage management by automatically removing unnecessary uploaded files on a scheduled basis.
 
 Step-by-Step Implementation
-1. S3 Bucket Configuration
+### 1. S3 Bucket Configuration
 
 Two S3 buckets were provisioned in the eu-north-1 (Stockholm) region to manage the complete lifecycle of uploaded and processed images:
 
@@ -20,11 +20,11 @@ Source Bucket(Original Image)
 
 ![alt text](image-7.png)
 
-Destination Bucket(Resized Image)
+### Destination Bucket(Resized Image)
 
 ![alt text](image-8.png)
 
-2. IAM Role and Permissions
+### 2. IAM Role and Permissions
 
 A dedicated Lambda execution role named ResizerRole was created following the principle of least privilege, ensuring secure access while maintaining required functionality.
 
@@ -36,7 +36,7 @@ Enables read access from the source bucket and write access to the destination b
 AWSLambdaBasicExecutionRole
 Provides permissions for CloudWatch logging and operational monitoring.
 
-3. Lambda Function for Image Resizing
+### 3. Lambda Function for Image Resizing
 
 The primary function, ImageResizer, was developed using Python 3.12 with the Pillow library, deployed via a Lambda Layer for modular dependency management.
 
@@ -59,7 +59,7 @@ resized-<original_filename>
 
 This design ensures seamless, event-driven processing without requiring dedicated servers.
 
-4. Automated Storage Cleanup (EventBridge Scheduled Rule)
+### 4. Automated Storage Cleanup (EventBridge Scheduled Rule)
 
 To minimize unnecessary storage consumption and manage operational costs, an automated cleanup mechanism was implemented using Amazon EventBridge.
 
@@ -83,7 +83,7 @@ This Lambda function programmatically deletes all objects from the source bucket
 EventBridge Rule 'EODCleanup' Configuration
 ![alt text](image-3.png)
 
-5. Verification and Troubleshooting
+### 5. Verification and Troubleshooting
 CloudWatch Monitoring
 
 During development, Amazon CloudWatch Logs were used extensively for debugging and validation.
@@ -106,7 +106,7 @@ This ensured the cleanup automation worked correctly before final deployment.
 Updated EventBridge Rule for verification
 ![alt text](image-5.png)
 
-6. Final Environment Cleanup
+### 6. Final Environment Cleanup
 
 In compliance with internship safety and operational best practices, the scheduled cleanup rule was removed after successful testing to prevent unintended deletions outside of working hours.
 
