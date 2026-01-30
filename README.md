@@ -1,5 +1,5 @@
 
-Project Overview
+## Project Overview
 
 This project demonstrates the implementation of a fully serverless image processing workflow using AWS Lambda and Amazon S3, enhanced with an automated storage cleanup mechanism through Amazon EventBridge.
 
