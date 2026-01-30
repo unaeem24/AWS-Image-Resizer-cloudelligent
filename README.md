@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 Project Overview
 
 This project demonstrates the implementation of a fully serverless image processing workflow using AWS Lambda and Amazon S3, enhanced with an automated storage cleanup mechanism through Amazon EventBridge.
@@ -116,3 +117,7 @@ Source bucket successfully emptied
 Cron job disabled after verification
 
 ![alt text](image-6.png)
+=======
+# AWS-Image-Resizer-cloudelligent
+The project uses AWS services to resize an image using Event Bridge to set up a cron job and a trigger that signals, when image is uploaded in source bucket,  lambda function to resize image and save it in destination bucket
+>>>>>>> 365c00eabca15d6f3ae5baf9dd1cb0f71bf95b24
